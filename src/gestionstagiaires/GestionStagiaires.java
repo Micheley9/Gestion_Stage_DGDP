@@ -44,6 +44,7 @@ public class GestionStagiaires {
         ResultSet executReq = conx.executerRequeteSelect(requete);
         try {
             while (executReq.next()) {
+                JOptionPane.showMessageDialog(null, "ID : " + executReq.getString("idStagiaire") + "\n" + "Nom : " + executReq.getString("nomStagiaire") + "\n" + "Genre : " + executReq.getString("genreStagiaire"));
                 System.out.println("ID : " + executReq.getString("idStagiaire") + "\n" + "Nom : " + executReq.getString("nomStagiaire") + "\n" + "Genre : " + executReq.getString("genreStagiaire"));
                 System.out.println("__________________________");
             }
