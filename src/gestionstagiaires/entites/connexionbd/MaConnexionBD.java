@@ -54,4 +54,40 @@ public class MaConnexionBD {
 
     }
 
+    /*
+    Methode d'affichage de données de la bese de donnéés, c'est à dire la methode execute les requete ''SELECT"
+    cette methode est du type Resultset, et retourne également une valeur de ce type
+     */
+    public ResultSet executerRequeteSelect(String requete) {
+        ResultSet rs = null;
+        try {
+            if (requete.toLowerCase().startsWith("select")) {
+                Statement executReq = this.konxi.createStatement();
+                rs = executReq.executeQuery(requete);
+            }
+
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Erreur lors l'execution de executerRequeteSelect" + e.getMessage());
+        }
+        return rs;
+    }
+
+    /*
+    Cette méthode est la pour executer les requete de la mise à jour (insertion, modification,suppression)
+    elle est du type int (Entier) est retourne le meme type
+     */
+    public int executerRequeteUpDate(String requete) {
+        int rs = 0;
+        if (!requete.toLowerCase().startsWith("select")) {
+            try {
+                Statement executReq = this.konxi.createStatement();
+                rs = executReq.executeUpdate(requete);
+
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(null, "Erreur lors l'execution de executerRequeteUpDate" + e.getMessage());
+            }
+        }
+        return rs;
+    }
+
 }
